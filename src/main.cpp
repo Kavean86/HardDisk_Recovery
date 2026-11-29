@@ -5,28 +5,18 @@
 #include <string>
 using namespace std;
 
-void read_partion(string path){
-
-fstream data_partion(path);
-
-    string save_data_line;
-    ofstream tmp("/tmp/rectmp");
-    while (getline(data_partion,save_data_line)) {
-        
-        tmp<<save_data_line;
-       /* 
-    char data_save[512];
-    data_partion.read(data_save,511);
-    data_save[512]='\0';
-    cout<<data_save;
-       */
-    }
-    data_partion.close();
-}
 int main(){
 
-    string partion="/dev/sdb1";
-    read_partion(partion);
+    fstream Hard_disk_opened("/dev/sdb1");
+
+    unsigned char byte;
+
+    while(Hard_disk_opened.read(reinterpret_cast<char*>(&byte),1)){
+        cout<<hex<<setw(2)<<setfill('0')<<(int)byte<<" ";
+    }
+    
+    
+    
   
     
     
